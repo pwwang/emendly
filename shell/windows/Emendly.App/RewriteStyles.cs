@@ -7,7 +7,8 @@ public sealed record RewriteStyle(
     string Id,
     string Label,
     string Description,
-    string Instructions);
+    string Instructions,
+    string? SystemOverride = null);
 
 public static class RewriteStyles
 {
@@ -22,7 +23,8 @@ public static class RewriteStyles
             "humanize",
             "Humanize",
             "Natural human voice, varied rhythm, no stock phrasing",
-            "Rewrite the text in a natural human voice with varied sentence rhythm and no stock or overly formal phrasing."),
+            "Rewrite the text in a natural human voice with varied sentence rhythm and no stock or overly formal phrasing.",
+            HumanizePrompt.Text),
         new RewriteStyle(
             "professional",
             "Professional",

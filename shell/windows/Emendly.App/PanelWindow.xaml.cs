@@ -1555,7 +1555,18 @@ public partial class PanelWindow : Window
 
             if (!forceOptionsOff)
             {
-                options["system_suffix"] = style.Instructions;
+                if (style.SystemOverride is { } fullPrompt)
+                {
+                    // A style with a complete brief replaces the action's prompt rather
+                    // than appending to it, and takes the bare text as its input.
+                    options["system_override"] = fullPrompt;
+                    options["user_template_override"] = "{{text}}";
+                }
+                else
+                {
+                    options["system_suffix"] = style.Instructions;
+                }
+
                 // rewrite.toml renders "Tone: {{tone}}" in the user turn. Without this the
                 // engine defaults it to "clear and natural", which contradicts the style
                 // instruction sitting in the system prompt.
