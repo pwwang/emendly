@@ -1556,6 +1556,10 @@ public partial class PanelWindow : Window
             if (!forceOptionsOff)
             {
                 options["system_suffix"] = style.Instructions;
+                // rewrite.toml renders "Tone: {{tone}}" in the user turn. Without this the
+                // engine defaults it to "clear and natural", which contradicts the style
+                // instruction sitting in the system prompt.
+                options["tone"] = style.Label;
                 if (style.Id == "prompt_optimize")
                 {
                     options["user_template_override"] = "Prompt to improve:\n{{text}}";
