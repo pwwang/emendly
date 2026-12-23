@@ -1561,6 +1561,10 @@ public partial class PanelWindow : Window
                     // than appending to it, and takes the bare text as its input.
                     options["system_override"] = fullPrompt;
                     options["user_template_override"] = "{{text}}";
+                    if (style.SystemPrefix is { } framing)
+                    {
+                        options["system_prefix"] = framing;
+                    }
                 }
                 else
                 {
